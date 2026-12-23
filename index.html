@@ -3,1705 +3,1126 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Yash Sharma - Full Stack Developer</title>
-    <link rel="icon" href="assets/img/me.png" />
+    <title>Yash Sharma | Full Stack AI Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Yash Sharma, Full Stack AI Engineer building end-to-end applications with Next.js, React, Python, FastAPI, LLMs, and RAG."
+    />
+    <link rel="icon" href="assets/img/me-2.jpg" />
 
-    <!-- Fonts -->
+    <!-- Fonts matching Zainab Kabira aesthetic -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800;900&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;1,400;1,600&family=Space+Grotesk:wght@300;400;500;700&display=swap"
       rel="stylesheet"
     />
 
-    <style>
-      :root {
-        --primary: #00ff88;
-        --secondary: #ff0080;
-        --accent: #00d4ff;
-        --dark: #0a0a0f;
-        --darker: #050508;
-        --light: #f0f0f5;
-        --gray: #808090;
-        --border: 3px;
-      }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        overflow-x: hidden;
-      }
-
-      body {
-        font-family: "DM Sans", sans-serif;
-        background: var(--dark);
-        color: var(--light);
-        line-height: 1.6;
-        overflow-x: hidden;
-      }
-
-      /* Custom Cursor */
-      body {
-        cursor: none;
-      }
-
-      .cursor {
-        width: 20px;
-        height: 20px;
-        border: 2px solid var(--primary);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        transition: all 0.1s ease;
-        mix-blend-mode: difference;
-      }
-
-      .cursor-follower {
-        width: 8px;
-        height: 8px;
-        background: var(--primary);
-        border-radius: 50%;
-        position: fixed;
-        pointer-events: none;
-        z-index: 9999;
-        transition: all 0.15s ease;
-      }
-
-      /* Navigation */
-      nav {
-        position: fixed;
-        top: 0;
-        right: 0;
-        padding: 2rem;
-        z-index: 1000;
-        mix-blend-mode: difference;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 2rem;
-        list-style: none;
-      }
-
-      .nav-links a {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.9rem;
-        color: var(--light);
-        text-decoration: none;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        transition: all 0.3s ease;
-        position: relative;
-      }
-
-      .nav-links a::after {
-        content: "";
-        position: absolute;
-        bottom: -5px;
-        left: 0;
-        width: 0;
-        height: 2px;
-        background: var(--primary);
-        transition: width 0.3s ease;
-      }
-
-      .nav-links a:hover::after {
-        width: 100%;
-      }
-
-      /* Hero Section */
-      .hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: relative;
-        overflow: hidden;
-        padding: 2rem;
-      }
-
-      .hero::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        right: -20%;
-        width: 600px;
-        height: 600px;
-        background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
-        opacity: 0.1;
-        animation: float 20s ease-in-out infinite;
-      }
-
-      .hero::after {
-        content: "";
-        position: absolute;
-        bottom: -30%;
-        left: -10%;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(
-          circle,
-          var(--secondary) 0%,
-          transparent 70%
-        );
-        opacity: 0.1;
-        animation: float 15s ease-in-out infinite reverse;
-      }
-
-      @keyframes float {
-        0%,
-        100% {
-          transform: translate(0, 0) rotate(0deg);
-        }
-        50% {
-          transform: translate(-50px, 50px) rotate(180deg);
-        }
-      }
-
-      .hero-content {
-        max-width: 1400px;
-        width: 100%;
-        position: relative;
-        z-index: 1;
-      }
-
-      .glitch-wrapper {
-        overflow: hidden;
-        margin-bottom: 2rem;
-      }
-
-      h1 {
-        font-family: "Unbounded", sans-serif;
-        font-size: clamp(3rem, 12vw, 10rem);
-        font-weight: 900;
-        line-height: 0.9;
-        text-transform: uppercase;
-        margin: 0;
-        animation: slideUp 1s ease-out;
-      }
-
-      @keyframes slideUp {
-        from {
-          opacity: 0;
-          transform: translateY(100px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-
-      .title-line {
-        display: block;
-        overflow: hidden;
-      }
-
-      .title-line:nth-child(1) {
-        color: var(--primary);
-        animation-delay: 0.1s;
-      }
-
-      .title-line:nth-child(2) {
-        color: var(--light);
-        text-align: right;
-        animation-delay: 0.2s;
-      }
-
-      .title-line:nth-child(3) {
-        color: var(--accent);
-        animation-delay: 0.3s;
-      }
-
-      .hero-description {
-        font-family: "JetBrains Mono", monospace;
-        font-size: clamp(1rem, 2vw, 1.5rem);
-        color: var(--gray);
-        max-width: 800px;
-        margin: 3rem 0;
-        animation: fadeIn 1s ease-out 0.5s both;
-      }
-
-      @keyframes fadeIn {
-        from {
-          opacity: 0;
-        }
-        to {
-          opacity: 1;
-        }
-      }
-
-      .hero-stats {
-        display: flex;
-        gap: 4rem;
-        margin-top: 4rem;
-        animation: fadeIn 1s ease-out 0.7s both;
-      }
-
-      .stat {
-        border-left: var(--border) solid var(--primary);
-        padding-left: 1.5rem;
-      }
-
-      .stat-number {
-        font-family: "Unbounded", sans-serif;
-        font-size: clamp(2rem, 5vw, 4rem);
-        font-weight: 800;
-        color: var(--primary);
-        display: block;
-        line-height: 1;
-      }
-
-      .stat-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.9rem;
-        color: var(--gray);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-top: 0.5rem;
-      }
-
-      .cta-button {
-        display: inline-block;
-        margin-top: 3rem;
-        padding: 1.5rem 3rem;
-        background: transparent;
-        border: var(--border) solid var(--primary);
-        color: var(--primary);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 1rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        text-decoration: none;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-        animation: fadeIn 1s ease-out 0.9s both;
-      }
-
-      .cta-button::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: var(--primary);
-        transition: left 0.3s ease;
-        z-index: -1;
-      }
-
-      .cta-button:hover {
-        color: var(--dark);
-        border-color: var(--primary);
-      }
-
-      .cta-button:hover::before {
-        left: 0;
-      }
-
-      /* Section Styling */
-      section {
-        padding: 8rem 2rem;
-        position: relative;
-      }
-
-      .section-header {
-        margin-bottom: 6rem;
-        position: relative;
-      }
-
-      .section-number {
-        font-family: "Unbounded", sans-serif;
-        font-size: clamp(6rem, 15vw, 12rem);
-        font-weight: 900;
-        color: transparent;
-        -webkit-text-stroke: 2px var(--primary);
-        opacity: 0.1;
-        position: absolute;
-        top: -4rem;
-        left: -1rem;
-        z-index: 0;
-      }
-
-      .section-title {
-        font-family: "Unbounded", sans-serif;
-        font-size: clamp(2.5rem, 6vw, 5rem);
-        font-weight: 800;
-        text-transform: uppercase;
-        color: var(--light);
-        position: relative;
-        z-index: 1;
-        display: inline-block;
-      }
-
-      .section-title::after {
-        content: "";
-        display: block;
-        width: 60%;
-        height: 4px;
-        background: var(--primary);
-        margin-top: 1rem;
-      }
-
-      /* About Section */
-      .about-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .about-text {
-        font-size: 1.2rem;
-        line-height: 1.8;
-        color: var(--gray);
-      }
-
-      .about-text strong {
-        color: var(--primary);
-        font-weight: 700;
-      }
-
-      .about-details {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-      }
-
-      .detail-item {
-        border: var(--border) solid var(--gray);
-        padding: 2rem;
-        position: relative;
-        transition: all 0.3s ease;
-      }
-
-      .detail-item::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 0;
-        height: 100%;
-        background: var(--primary);
-        opacity: 0.1;
-        transition: width 0.3s ease;
-      }
-
-      .detail-item:hover {
-        border-color: var(--primary);
-      }
-
-      .detail-item:hover::before {
-        width: 100%;
-      }
-
-      .detail-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.8rem;
-        color: var(--primary);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 0.5rem;
-      }
-
-      .detail-value {
-        font-size: 1.2rem;
-        color: var(--light);
-      }
-
-      /* Skills Section */
-      .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 2rem;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .skill-card {
-        background: var(--darker);
-        border: var(--border) solid var(--gray);
-        padding: 2rem;
-        position: relative;
-        transition: all 0.3s ease;
-      }
-
-      .skill-card::before {
-        content: "";
-        position: absolute;
-        top: -3px;
-        left: -3px;
-        right: -3px;
-        bottom: -3px;
-        background: linear-gradient(
-          45deg,
-          var(--primary),
-          var(--accent),
-          var(--secondary)
-        );
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        z-index: -1;
-      }
-
-      .skill-card:hover {
-        transform: translateY(-5px);
-        border-color: transparent;
-        background: linear-gradient(
-          135deg,
-          rgba(0, 212, 255, 0.15),
-          rgba(255, 0, 128, 0.15)
-        );
-        box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
-      }
-
-      .skill-card:hover::before {
-        opacity: 1;
-      }
-
-      .skill-category {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.8rem;
-        color: var(--primary);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 1rem;
-      }
-
-      .skill-list {
-        list-style: none;
-      }
-
-      .skill-list li {
-        color: var(--light);
-        padding: 0.5rem 0;
-        font-size: 1.1rem;
-        position: relative;
-        padding-left: 1.5rem;
-      }
-
-      .skill-list li::before {
-        content: "▸";
-        position: absolute;
-        left: 0;
-        color: var(--primary);
-      }
-
-      /* Experience Section */
-      .experience-timeline {
-        max-width: 1200px;
-        margin: 0 auto;
-        position: relative;
-      }
-
-      .experience-timeline::before {
-        content: "";
-        position: absolute;
-        left: 50%;
-        top: 0;
-        bottom: 0;
-        width: 3px;
-        background: var(--gray);
-        transform: translateX(-50%);
-      }
-
-      .experience-item {
-        margin-bottom: 4rem;
-        position: relative;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-      }
-
-      .experience-item:nth-child(even) .experience-content {
-        grid-column: 2;
-      }
-
-      .experience-item:nth-child(even) .experience-date {
-        grid-column: 1;
-        text-align: right;
-      }
-
-      .experience-item:nth-child(odd) .experience-date {
-        grid-column: 2;
-      }
-
-      .experience-dot {
-        width: 20px;
-        height: 20px;
-        background: var(--primary);
-        border: 4px solid var(--dark);
-        border-radius: 50%;
-        position: absolute;
-        left: 50%;
-        top: 2rem;
-        transform: translateX(-50%);
-        z-index: 1;
-      }
-
-      .experience-content {
-        background: var(--darker);
-        border: var(--border) solid var(--gray);
-        padding: 2rem;
-        transition: all 0.3s ease;
-      }
-
-      .experience-content:hover {
-        border-color: var(--primary);
-        transform: scale(1.02);
-      }
-
-      .experience-role {
-        font-family: "Unbounded", sans-serif;
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: var(--light);
-        margin-bottom: 0.5rem;
-      }
-
-      .experience-company {
-        font-family: "JetBrains Mono", monospace;
-        color: var(--primary);
-        font-size: 1.1rem;
-        margin-bottom: 1rem;
-      }
-
-      .experience-description {
-        color: var(--gray);
-        line-height: 1.8;
-        margin-bottom: 1rem;
-      }
-
-      .experience-highlights {
-        list-style: none;
-      }
-
-      .experience-highlights li {
-        color: var(--light);
-        padding: 0.5rem 0;
-        padding-left: 1.5rem;
-        position: relative;
-      }
-
-      .experience-highlights li::before {
-        content: "→";
-        position: absolute;
-        left: 0;
-        color: var(--primary);
-      }
-
-      .experience-date {
-        font-family: "JetBrains Mono", monospace;
-        color: var(--accent);
-        font-size: 1rem;
-        padding-top: 2rem;
-      }
-
-      /* Projects Section */
-      .projects-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-        gap: 3rem;
-        max-width: 1400px;
-        margin: 0 auto;
-      }
-
-      .project-card {
-        background: var(--darker);
-        border: var(--border) solid var(--gray);
-        overflow: hidden;
-        position: relative;
-        transition: all 0.3s ease;
-      }
-
-      .project-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--primary),
-          transparent
-        );
-        opacity: 0.1;
-        transition: left 0.5s ease;
-      }
-
-      .project-card:hover::before {
-        left: 100%;
-      }
-
-      .project-card:hover {
-        border-color: var(--primary);
-        transform: translateY(-10px);
-      }
-
-      .project-image {
-        width: 100%;
-        height: 300px;
-        object-fit: cover;
-        display: block;
-      }
-
-      .project-content {
-        padding: 2rem;
-      }
-
-      .project-title {
-        font-family: "Unbounded", sans-serif;
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: var(--light);
-        margin-bottom: 1rem;
-      }
-
-      .project-description {
-        color: var(--gray);
-        line-height: 1.6;
-        margin-bottom: 1.5rem;
-      }
-
-      .project-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .project-tag {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.8rem;
-        color: var(--primary);
-        border: 1px solid var(--primary);
-        padding: 0.25rem 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .project-link {
-        display: inline-block;
-        font-family: "JetBrains Mono", monospace;
-        color: var(--primary);
-        text-decoration: none;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        font-size: 0.9rem;
-        transition: all 0.3s ease;
-      }
-
-      .project-link:hover {
-        color: var(--accent);
-        padding-left: 10px;
-      }
-
-      /* Resume Section */
-      .resume-download {
-        max-width: 800px;
-        margin: 0 auto;
-        text-align: center;
-        background: var(--darker);
-        border: var(--border) solid var(--gray);
-        padding: 4rem;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-      }
-
-      .resume-download::before {
-        content: "";
-        position: absolute;
-        top: -50%;
-        left: -50%;
-        width: 200%;
-        height: 200%;
-        background: linear-gradient(45deg, var(--primary), var(--accent));
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        z-index: 0;
-      }
-
-      .resume-download:hover {
-        border-color: var(--primary);
-        transform: translateY(-5px);
-      }
-
-      .resume-download:hover::before {
-        opacity: 0.05;
-      }
-
-      .resume-content {
-        position: relative;
-        z-index: 1;
-      }
-
-      .resume-icon {
-        width: 80px;
-        height: 80px;
-        margin: 0 auto 2rem;
-        border: var(--border) solid var(--primary);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        color: var(--primary);
-        transition: all 0.3s ease;
-      }
-
-      .resume-download:hover .resume-icon {
-        background: var(--primary);
-        color: var(--dark);
-        transform: rotate(5deg) scale(1.1);
-      }
-
-      .resume-title {
-        font-family: "Unbounded", sans-serif;
-        font-size: 2rem;
-        font-weight: 700;
-        color: var(--light);
-        margin-bottom: 1rem;
-      }
-
-      .resume-description {
-        color: var(--gray);
-        margin-bottom: 2rem;
-        font-size: 1.1rem;
-      }
-
-      .download-button {
-        display: inline-block;
-        padding: 1.5rem 3rem;
-        background: transparent;
-        border: var(--border) solid var(--primary);
-        color: var(--primary);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 1rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        text-decoration: none;
-        position: relative;
-        overflow: hidden;
-        transition: all 0.3s ease;
-      }
-
-      .download-button::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: var(--primary);
-        transition: left 0.3s ease;
-        z-index: -1;
-      }
-
-      .download-button:hover {
-        color: var(--dark);
-        border-color: var(--primary);
-      }
-
-      .download-button:hover::before {
-        left: 0;
-      }
-
-      .download-button svg {
-        margin-left: 0.5rem;
-        vertical-align: middle;
-      }
-
-      /* Contact Section */
-      .contact-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-      }
-
-      .contact-info {
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-      }
-
-      .contact-item {
-        border-left: 4px solid var(--primary);
-        padding-left: 2rem;
-      }
-
-      .contact-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.8rem;
-        color: var(--primary);
-        text-transform: uppercase;
-        letter-spacing: 2px;
-        margin-bottom: 0.5rem;
-      }
-
-      .contact-value {
-        font-size: 1.5rem;
-        color: var(--light);
-      }
-
-      .contact-value a {
-        color: var(--light);
-        text-decoration: none;
-        transition: color 0.3s ease;
-      }
-
-      .contact-value a:hover {
-        color: var(--primary);
-      }
-
-      .social-links {
-        display: flex;
-        gap: 2rem;
-        margin-top: 2rem;
-      }
-
-      .social-link {
-        width: 60px;
-        height: 60px;
-        border: var(--border) solid var(--gray);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--light);
-        text-decoration: none;
-        font-size: 1.5rem;
-        transition: all 0.3s ease;
-      }
-
-      .social-link:hover {
-        border-color: var(--primary);
-        background: var(--primary);
-        color: var(--dark);
-        transform: translateY(-5px);
-      }
-
-      /* Footer */
-      footer {
-        background: var(--darker);
-        padding: 3rem 2rem;
-        text-align: center;
-        border-top: var(--border) solid var(--gray);
-      }
-
-      .footer-text {
-        font-family: "JetBrains Mono", monospace;
-        color: var(--gray);
-        font-size: 0.9rem;
-      }
-
-      /* Scroll indicator */
-      .scroll-indicator {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 4px;
-        background: var(--primary);
-        z-index: 9999;
-        transition: width 0.1s ease;
-      }
-
-      /* Responsive */
-      @media (max-width: 968px) {
-        .nav-links {
-          flex-direction: column;
-          gap: 1rem;
-        }
-
-        .hero-stats {
-          flex-direction: column;
-          gap: 2rem;
-        }
-
-        .about-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .experience-timeline::before {
-          left: 20px;
-        }
-
-        .experience-item {
-          grid-template-columns: 1fr;
-          padding-left: 60px;
-        }
-
-        .experience-item:nth-child(even) .experience-content,
-        .experience-item:nth-child(even) .experience-date {
-          grid-column: 1;
-          text-align: left;
-        }
-
-        .experience-item:nth-child(odd) .experience-date {
-          grid-column: 1;
-        }
-
-        .experience-dot {
-          left: 20px;
-        }
-
-        .projects-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .contact-container {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      /* Loading Animation */
-      .loading-screen {
-        position: fixed;
-        inset: 0;
-        background: var(--dark);
-        z-index: 10000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: fadeOut 0.5s ease 2s forwards;
-      }
-
-      @keyframes fadeOut {
-        to {
-          opacity: 0;
-          pointer-events: none;
-        }
-      }
-
-      .loading-text {
-        font-family: "Unbounded", sans-serif;
-        font-size: 4rem;
-        font-weight: 900;
-        color: var(--primary);
-        animation: pulse 1.5s ease-in-out infinite;
-      }
-
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 1;
-        }
-        50% {
-          opacity: 0.3;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="assets/css/site.css" />
   </head>
   <body>
-    <!-- Loading Screen -->
-    <div class="loading-screen">
-      <div class="loading-text">YS</div>
+    <!-- Pac-Man Preloader -->
+    <div id="page-loader" aria-hidden="true">
+      <div class="pacman-track">
+        <div class="pacman-body"></div>
+        <span class="pac-dot"></span>
+        <span class="pac-dot"></span>
+        <span class="pac-dot"></span>
+        <span class="pac-dot"></span>
+        <span class="pac-dot"></span>
+      </div>
+      <p class="loader-status" id="loader-status">Powering up.. mind the ghosts.</p>
     </div>
 
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
+    <!-- Fixed Top Navigation (No Playground section per request) -->
+    <header id="nav">
+      <div class="nav-side nav-side--hero">
+        <svg class="nav-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 1 1 13 0c0 5.2-6.5 11-6.5 11z" />
+          <circle cx="12" cy="10" r="2.3" />
+        </svg>
+        <span>REMOTE</span>
+      </div>
 
-    <!-- Scroll Indicator -->
-    <div class="scroll-indicator"></div>
+      <!-- Mobile Left Menu Button -->
+      <button class="mobile-nav-btn" id="mobile-menu-open" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="9" x2="20" y2="9" />
+          <line x1="4" y1="15" x2="20" y2="15" />
+        </svg>
+      </button>
 
-    <!-- Navigation -->
-    <nav>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <!-- Center Frosted Pill Nav -->
+      <nav class="nav-pill" id="nav-pill" aria-label="Primary navigation">
+        <a href="#top" class="nav-avatar" aria-label="Back to top">
+          <img src="assets/img/me-2.jpg" alt="Yash Sharma portrait" />
+        </a>
+        <ul class="nav-links">
+          <li><a href="#work" class="is-active" data-nav-link="work">Work</a></li>
+          <li><a href="#career" data-nav-link="career">Career</a></li>
+          <li><a href="#fun-facts" data-nav-link="fun-facts">Fun Facts</a></li>
+          <li><a href="#cv" data-nav-link="cv">CV</a></li>
+        </ul>
+        <button class="nav-avail" type="button" data-open-contact>
+          <span>Available for work</span>
+          <span class="avail-dot"></span>
+        </button>
+        <button class="nav-cta" type="button" data-open-contact>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4l-9 5.6-9-5.6V5zm0 2.75V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.75l-8.47 5.28a1 1 0 0 1-1.06 0L3 7.75z" />
+          </svg>
+          <span>Hire me</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls: Music Toggle & Day/Night Toggle -->
+      <div class="nav-right">
+        <button
+          class="mobile-nav-btn"
+          type="button"
+          data-open-contact
+          aria-label="Open contact form"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4l-9 5.6-9-5.6V5zm0 2.75V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.75l-8.47 5.28a1 1 0 0 1-1.06 0L3 7.75z" />
+          </svg>
+        </button>
+
+        <button
+          class="nav-icon-btn nav-music-btn"
+          id="nav-music-btn"
+          type="button"
+          aria-label="Play or stop hero intro audio"
+          title="Play / Stop Hero Intro"
+        >
+          <span class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </span>
+        </button>
+
+        <button
+          class="nav-icon-btn"
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle day and night mode"
+          title="Switch Day / Night"
+        >
+          <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9a404" stroke-width="2">
+            <circle cx="12" cy="12" r="4" fill="#ffda3f" stroke="#d9a404" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg id="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close menu">&times;</button>
+      <ul class="mobile-menu-links">
+        <li><a href="#work" data-mobile-link><span>01</span> Work</a></li>
+        <li><a href="#career" data-mobile-link><span>02</span> Career</a></li>
+        <li><a href="#fun-facts" data-mobile-link><span>03</span> Fun Facts</a></li>
+        <li><a href="#cv" data-mobile-link><span>04</span> Resume / CV</a></li>
       </ul>
-    </nav>
+      <div class="mobile-menu-bottom">
+        <button class="nav-cta" type="button" data-open-contact style="align-self:flex-start;">
+          <span>Hire me</span>
+        </button>
+        <div class="mobile-socials">
+          <a href="https://github.com/yashsharman" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/yash-sharma-3b7088221" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:yashsharman06@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="glitch-wrapper">
-          <h1>
-            <span class="title-line">Yash</span>
-            <span class="title-line">Sharma</span>
+    <!-- ====================================================================
+         1. STICKY SKY HERO (About me + My Pic + Hero Intro Audio Clip)
+         ==================================================================== -->
+    <section class="hero" id="top">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="hero-clouds" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <!-- Striped Sun / Moon behind Clouds -->
+      <div class="hero-celestial" aria-hidden="true">
+        <div class="striped-orb"></div>
+        <svg class="celestial-cloud" viewBox="0 0 320 90" fill="currentColor">
+          <path d="M12 72c0-11 10-20 24-20 3-13 18-23 36-23 14 0 27 6 33 16 7-4 16-6 26-6 21 0 38 14 40 33h137c0-15-15-28-34-28-5 0-9 1-14 2-6-17-25-29-48-29-22 0-41 11-48 27-6-3-13-4-20-4-16 0-30 9-36 22H12z" />
+        </svg>
+      </div>
+
+      <!-- Vertical Left Label -->
+      <div class="hero-vert-label" aria-hidden="true">FULL STACK / AI / CODE</div>
+
+      <div class="hero-stage">
+        <div class="hero-copy-col">
+          <div class="hero-eyebrow">
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>HELLO, I'M YASH SHARMA.</span>
+          </div>
+
+          <h1 class="hero-h1">
+            <span>Engineer who</span>
+            <span class="hero-line-2">
+              <!-- Hero Intro Audio Recorder (Start/Stop + Rewind) -->
+              <span
+                class="recorder"
+                data-audio-player
+                data-audio-id="hero"
+                data-audio-src="assets/audio/hero-intro.wav"
+              >
+                <span class="rec-disk" aria-hidden="true"></span>
+                <span class="rec-center">
+                  <span class="rec-title">My intro, in my voice</span>
+                  <span class="rec-track" role="slider" aria-label="Seek hero intro" tabindex="0">
+                    <span class="rec-fill"><span class="rec-thumb"></span></span>
+                  </span>
+                  <span class="rec-times">
+                    <span data-time-cur>0:00</span>
+                    <span data-time-dur>0:12</span>
+                  </span>
+                  <span class="rec-controls">
+                    <button class="rec-btn rec-btn--rewind" type="button" data-rewind aria-label="Rewind 5 seconds">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                      <span>-5s</span>
+                    </button>
+                    <button class="rec-btn" type="button" data-toggle aria-label="Start intro audio">
+                      <svg data-icon-start viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <svg data-icon-stop viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                      <span data-btn-label>Start</span>
+                    </button>
+                  </span>
+                </span>
+                <span class="rec-disk" aria-hidden="true"></span>
+              </span>
+
+              <span class="hero-verb" id="hero-verb">Builds</span>
+            </span>
           </h1>
+
+          <p class="hero-subline">
+            Full Stack AI Engineer crafting production Next.js, React, Python, FastAPI, and RAG/LLM systems. Press Start to hear my quick intro.
+          </p>
         </div>
 
-        <p class="hero-description">
-          → Full Stack Developer crafting production-grade applications with
-          React, Next.js, Python, and modern tech stacks.
+        <!-- Yash's Portrait Polaroid right in Hero -->
+        <aside class="hero-polaroid" aria-label="Photo of Yash Sharma">
+          <div class="hero-polaroid-img">
+            <img src="assets/img/me-2.jpg" alt="Yash Sharma" />
+          </div>
+          <div class="hero-polaroid-cap">
+            <span>YASH SHARMA</span>
+            <span class="hero-polaroid-badge">
+              <span class="hero-dot" style="width:6px;height:6px;"></span>
+              Full Stack AI
+            </span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Organic Bottom Sky Wave -->
+      <svg class="sky-band" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0,78 C140,36 270,96 420,76 C565,57 695,20 850,58 C1010,98 1170,28 1320,56 C1375,67 1412,72 1440,68 L1440,120 L0,120 Z"
+        />
+      </svg>
+    </section>
+
+    <!-- ====================================================================
+         2. BIO STATEMENT & CORAL PAPER AIRPLANE CURTAIN
+         ==================================================================== -->
+    <div class="curtain-section">
+      <section class="story-section" id="story">
+        <p class="intro-copy">
+          Three-plus years building end-to-end products and AI workflows, from migrating 100k+ SAP records into MongoDB at EaseworkAI to shipping semantic search with OpenAI, Qdrant, FastAPI, and Next.js.
+          <strong>
+            I believe great engineering feels effortless on the surface, and I love sharing the story behind every build.
+          </strong>
         </p>
 
-        <div class="hero-stats">
-          <div class="stat">
-            <span class="stat-number">2+</span>
-            <span class="stat-label">Years Experience</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">100K+</span>
-            <span class="stat-label">Records Migrated</span>
-          </div>
-          <div class="stat">
-            <span class="stat-number">8+</span>
-            <span class="stat-label">Projects Shipped</span>
+        <!-- Scroll-driven Paper Plane Flight Path -->
+        <div class="plane-stage" id="plane-stage" aria-hidden="true">
+          <svg class="plane-svg" viewBox="0 0 1200 160" preserveAspectRatio="none">
+            <path
+              id="plane-path"
+              class="plane-trail"
+              d="M 40 24 C 260 135, 480 -10, 740 92 C 920 160, 1060 40, 1160 110"
+            />
+          </svg>
+          <svg class="paper-plane" id="paper-plane" viewBox="0 0 64 64" fill="none">
+            <path d="M58 12L8 30l18 8 32-26z" fill="#fc9073" />
+            <path d="M58 12L26 38v14l10-10 14 7 8-37z" fill="#e56f51" />
+            <path d="M26 38l10 4-10 10V38z" fill="#c7573b" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           3. FEATURED STACK MARQUEE + PROJECTS SECTION (With Project Audio!)
+           ================================================================== -->
+      <section class="featured-work" id="work">
+        <div class="work-header">
+          <p class="eyebrow">SELECTED ENGINEERING</p>
+          <h2 class="work-heading">Built with &amp; shipped across</h2>
+        </div>
+
+        <div class="marquee-wrap" aria-hidden="true">
+          <div class="marquee-track">
+            <span class="marquee-item">Next.js</span>
+            <span class="marquee-item">React 19</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">FastAPI</span>
+            <span class="marquee-item">OpenAI &amp; RAG</span>
+            <span class="marquee-item">Qdrant</span>
+            <span class="marquee-item">MongoDB</span>
+            <span class="marquee-item">SAP Business One</span>
+            <span class="marquee-item">React Native</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Next.js</span>
+            <span class="marquee-item">React 19</span>
+            <span class="marquee-item">Python</span>
+            <span class="marquee-item">FastAPI</span>
+            <span class="marquee-item">OpenAI &amp; RAG</span>
+            <span class="marquee-item">Qdrant</span>
+            <span class="marquee-item">MongoDB</span>
+            <span class="marquee-item">SAP Business One</span>
+            <span class="marquee-item">React Native</span>
           </div>
         </div>
 
-        <a href="#contact" class="cta-button">Get In Touch</a>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="section-header">
-        <div class="section-number">01</div>
-        <h2 class="section-title">About</h2>
-      </div>
-
-      <div class="about-grid">
-        <div class="about-text">
-          <p>
-            Currently working as a
-            <strong>Software Engineer at EaseworkAI</strong>, where I develop
-            end-to-end solutions integrating SAP systems with modern web
-            technologies.
-          </p>
-          <p>
-            I've successfully <strong>migrated 100k+ records</strong> from SAP
-            to MongoDB, architected async REST APIs using FastAPI, and
-            implemented performance optimizations through database indexing and
-            pagination.
-          </p>
-          <p>
-            My experience spans across
-            <strong>frontend development with React and Next.js</strong>, mobile
-            app development with <strong>React Native and Expo</strong>, and
-            backend services with Python.
-          </p>
-          <p>
-            I excel in team collaboration, CI/CD workflows, and am passionate
-            about continuous learning, currently exploring
-            <strong>AI integration with Next.js</strong>.
-          </p>
-        </div>
-
-        <div class="about-details">
-          <div class="detail-item">
-            <div class="detail-label">Age</div>
-            <div class="detail-value" id="age-display">24 Years</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Location</div>
-            <div class="detail-value">India</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Email</div>
-            <div class="detail-value">yashsharman06@gmail.com</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Phone</div>
-            <div class="detail-value">+91 9171178018</div>
-          </div>
-          <div class="detail-item">
-            <div class="detail-label">Degree</div>
-            <div class="detail-value">
-              Bachelor of Arts in Computer Application
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-      <div class="section-header">
-        <div class="section-number">02</div>
-        <h2 class="section-title">Skills</h2>
-      </div>
-
-      <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-category">Frontend</div>
-          <ul class="skill-list">
-            <li>React.js & Next.js</li>
-            <li>React Native & Expo</li>
-            <li>Redux & State Management</li>
-            <li>Tailwind CSS & shadcn/ui</li>
-            <li>GSAP Animations</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-category">Backend</div>
-          <ul class="skill-list">
-            <li>Python & FastAPI</li>
-            <li>REST APIs & Async</li>
-            <li>MongoDB</li>
-            <li>SAP Integration</li>
-            <li>Database Design</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-category">Languages</div>
-          <ul class="skill-list">
-            <li>JavaScript</li>
-            <li>Python</li>
-            <li>HTML5</li>
-            <li>CSS3</li>
-          </ul>
-        </div>
-
-        <div class="skill-card">
-          <div class="skill-category">Tools & DevOps</div>
-          <ul class="skill-list">
-            <li>Git & GitHub</li>
-            <li>GitHub Actions (CI/CD)</li>
-            <li>Firebase</li>
-            <li>SEO Optimization</li>
-            <li>Performance Tuning</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience">
-      <div class="section-header">
-        <div class="section-number">03</div>
-        <h2 class="section-title">Experience</h2>
-      </div>
-
-      <div class="experience-timeline">
-        <div class="experience-item">
-          <div class="experience-dot"></div>
-          <div class="experience-content">
-            <h3 class="experience-role">Software Engineer (Intern)</h3>
-            <div class="experience-company">EaseworkAI</div>
-            <p class="experience-description">
-              Developing production-grade enterprise systems with SAP
-              integration.
-            </p>
-            <ul class="experience-highlights">
-              <li>Engineered full-stack features using Next.js and FastAPI</li>
-              <li>
-                Architected async REST APIs for high-volume SAP data flows
-              </li>
-              <li>
-                Migrated 100k+ records from SAP to MongoDB with zero data loss
-              </li>
-              <li>
-                Implemented MongoDB aggregations, indexing, and pagination
-              </li>
-            </ul>
-          </div>
-          <div class="experience-date">2024 - Present</div>
-        </div>
-
-        <div class="experience-item">
-          <div class="experience-dot"></div>
-          <div class="experience-content">
-            <h3 class="experience-role">Frontend Developer</h3>
-            <div class="experience-company">GrowHut</div>
-            <p class="experience-description">
-              Built responsive web applications with modern tech stacks.
-            </p>
-            <ul class="experience-highlights">
-              <li>
-                Developed pixel-perfect applications using React and Next.js
-              </li>
-              <li>Integrated RESTful APIs with Redux state management</li>
-              <li>
-                Implemented GSAP animations and cross-browser compatibility
-              </li>
-            </ul>
-          </div>
-          <div class="experience-date">Dec 2023 - Aug 2024</div>
-        </div>
-
-        <div class="experience-item">
-          <div class="experience-dot"></div>
-          <div class="experience-content">
-            <h3 class="experience-role">Web Developer</h3>
-            <div class="experience-company">Celebrare</div>
-            <p class="experience-description">
-              Enhanced website functionality and user engagement.
-            </p>
-            <ul class="experience-highlights">
-              <li>Implemented multilingual support (15% user increase)</li>
-              <li>Enhanced SEO visibility and analytics tracking</li>
-            </ul>
-          </div>
-          <div class="experience-date">Oct 2022 - Mar 2023</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects">
-      <div class="section-header">
-        <div class="section-number">04</div>
-        <h2 class="section-title">Projects</h2>
-      </div>
-
-      <div class="projects-grid">
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/ProcuraAI.png"
-            alt="ProcuraAI"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">ProcuraAI</h3>
-            <p class="project-description">
-              SaaS-style landing platform with modular component architecture
-              and lighthouse score of 95+.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">Next.js</span>
-              <span class="project-tag">Tailwind</span>
-              <span class="project-tag">Performance</span>
-            </div>
-            <a
-              href="https://saas-landing-page-kappa-two.vercel.app/"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/aura_space.png"
-            alt="Aura Space"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">Aura Space</h3>
-            <p class="project-description">
-              Modern, visually immersive web experience with smooth UI
-              transitions and parallax effects.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Next.js</span>
-              <span class="project-tag">Animations</span>
-            </div>
-            <a
-              href="https://demo-2-ashy-seven.vercel.app/"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/forge_life.jpg"
-            alt="Forge Life"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">Forge Life</h3>
-            <p class="project-description">
-              Cross-platform personal productivity app with workout tracking,
-              weight monitoring, and life goals.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React Native</span>
-              <span class="project-tag">Expo</span>
-              <span class="project-tag">Mobile</span>
-            </div>
-            <a href="#" class="project-link">Mobile App →</a>
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/portfolio1.png"
-            alt="GS Landing Page"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">GS Landing Page</h3>
-            <p class="project-description">
-              Stunning landing page with modern design and responsive layouts.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Design</span>
-            </div>
-            <a
-              href="https://gss-landing-page.netlify.app"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/Image-Gallery.png"
-            alt="Image Gallery"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">Image Gallery</h3>
-            <p class="project-description">
-              React application integrated with Unsplash API for real-time image
-              search and browsing.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">API</span>
-              <span class="project-tag">Unsplash</span>
-            </div>
-            <a
-              href="https://img-gall.netlify.app"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/weatherApp.png"
-            alt="Weather App"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">Weather App</h3>
-            <p class="project-description">
-              Real-time weather application with location-based forecasts.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">JavaScript</span>
-              <span class="project-tag">API</span>
-            </div>
-            <a
-              href="https://yashsharman.github.io/Weather-app"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/MinimalClothing.png"
-            alt="Minimal Clothing"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">Minimal Clothing</h3>
-            <p class="project-description">
-              E-Commerce clothing application with clean, minimalist design.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">E-Commerce</span>
-            </div>
-            <a
-              href="https://minimal-clothings.netlify.app"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-
-        <div class="project-card">
-          <img
-            src="assets/img/portfolio/shoeHeadspng.png"
-            alt="ShoeHeads"
-            class="project-image"
-          />
-          <div class="project-content">
-            <h3 class="project-title">ShoeHeads</h3>
-            <p class="project-description">
-              Shoes product landing page with engaging visuals and smooth
-              interactions.
-            </p>
-            <div class="project-tags">
-              <span class="project-tag">React</span>
-              <span class="project-tag">Landing</span>
-            </div>
-            <a
-              href="https://shoeheads.netlify.app"
-              target="_blank"
-              class="project-link"
-              >View Live →</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Resume Download Section -->
-    <section id="resume-download" style="padding: 6rem 2rem">
-      <div class="resume-download">
-        <div class="resume-content">
-          <div class="resume-icon">
-            <svg
-              width="40"
-              height="40"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path
-                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-              ></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-          </div>
-          <h3 class="resume-title">Download My Resume</h3>
-          <p class="resume-description">
-            Get a comprehensive overview of my skills, experience, and
-            achievements in PDF format.
-          </p>
-          <a
-            href="assets/docs/resume.pdf"
-            download="Yash_Sharma_Resume.pdf"
-            class="download-button"
+        <!-- Project Walkthrough Audio Clip -->
+        <div class="section-audio-bar">
+          <span class="section-audio-label">Hear me walk through these projects</span>
+          <div
+            class="recorder recorder--compact"
+            data-audio-player
+            data-audio-id="projects"
+            data-audio-src="assets/audio/projects-walkthrough.wav"
           >
-            Download PDF
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
+            <span class="rec-disk" aria-hidden="true"></span>
+            <span class="rec-center">
+              <span class="rec-title">Explaining my projects</span>
+              <span class="rec-track" role="slider" aria-label="Seek projects walkthrough" tabindex="0">
+                <span class="rec-fill"><span class="rec-thumb"></span></span>
+              </span>
+              <span class="rec-times">
+                <span data-time-cur>0:00</span>
+                <span data-time-dur>0:14</span>
+              </span>
+              <span class="rec-controls">
+                <button class="rec-btn rec-btn--rewind" type="button" data-rewind aria-label="Rewind 5 seconds">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                  <span>-5s</span>
+                </button>
+                <button class="rec-btn" type="button" data-toggle aria-label="Start projects audio">
+                  <svg data-icon-start viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg data-icon-stop viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  <span data-btn-label>Start</span>
+                </button>
+              </span>
+            </span>
+            <span class="rec-disk" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Asymmetric 2-Column Project Showcase Grid -->
+        <div class="project-tiles">
+          <!-- Row 1: ServHub (Wide) + Aftermiles Admin (Narrow) -->
+          <div class="project-row">
+            <article class="project-tile project-tile--wide" data-project="servhub" tabindex="0">
+              <div class="project-mockup mockup--servhub">
+                <div class="mock-window">
+                  <div class="mock-topbar">
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                    <span>ServHub: Desktop Server Launcher</span>
+                    <span class="mock-pill">LIVE TELEMETRY</span>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-row">
+                      <span>api-gateway (FastAPI :8000)</span>
+                      <span class="mock-pill">CPU 2.1% · RAM 142MB</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>web-client (Next.js :3000)</span>
+                      <span class="mock-pill">RUNNING · PORT FREE</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>worker-rag (Python venv)</span>
+                      <span class="mock-pill mock-pill--amber">.ENV READY · LOGS OK</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tile-badge-bar">01 · ServHub: Server Launcher</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">ServHub</h3>
+                <p class="tile-subtitle">
+                  Windows desktop dashboard to group, launch &amp; monitor Node.js and Python servers with live CPU/RAM telemetry and port conflict freeing.
+                </p>
+                <div class="tile-tags">
+                  <span>Python</span><span>PySide6 (Qt 6)</span><span>psutil</span><span>PyInstaller</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-tile project-tile--narrow" data-project="aftermiles" tabindex="0">
+              <div class="project-mockup mockup--aftermiles">
+                <div class="mock-window mock-window--light">
+                  <div class="mock-topbar">
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                    <span>Aftermiles Admin</span>
+                    <span class="mock-pill">PRODUCTION</span>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-row">
+                      <span>QR Check-In Scanner</span>
+                      <span class="mock-pill">SYNCED</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>Offline Queue</span>
+                      <span class="mock-pill mock-pill--amber">0 PENDING</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>Role-Based Pass Control</span>
+                      <span class="mock-pill">ACTIVE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tile-badge-bar">02 · Aftermiles Admin</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">Aftermiles Admin</h3>
+                <p class="tile-subtitle">
+                  Production event management platform with QR check-in, pass management, offline check-in sync, RBAC, and live analytics.
+                </p>
+                <div class="tile-tags">
+                  <span>React 19</span><span>TypeScript</span><span>FastAPI</span><span>MongoDB</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 2: PDF AI (Narrow) + Forge Life (Wide) -->
+          <div class="project-row">
+            <article class="project-tile project-tile--narrow" data-project="pdfai" tabindex="0">
+              <div class="project-mockup mockup--pdfai">
+                <div class="mock-window mock-window--light">
+                  <div class="mock-topbar">
+                    <div class="mock-dots"><span></span><span></span><span></span></div>
+                    <span>PDF AI · Semantic RAG</span>
+                    <span class="mock-pill">QDRANT</span>
+                  </div>
+                  <div class="mock-rows">
+                    <div class="mock-row">
+                      <span>Vector Index Chunks</span>
+                      <span class="mock-pill">1,420 VECTORS</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>OpenAI Embeddings</span>
+                      <span class="mock-pill">CITED p.14</span>
+                    </div>
+                    <div class="mock-row">
+                      <span>Citation Highlighting</span>
+                      <span class="mock-pill mock-pill--amber">0.94 SCORE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tile-badge-bar">03 · PDF AI (RAG)</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">PDF AI</h3>
+                <p class="tile-subtitle">
+                  AI-powered PDF workspace using semantic search, OpenAI embeddings, Qdrant vector retrieval, and citation highlighting.
+                </p>
+                <div class="tile-tags">
+                  <span>React</span><span>FastAPI</span><span>OpenAI API</span><span>Qdrant</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-tile project-tile--wide" data-project="forgelife" tabindex="0">
+              <img
+                src="assets/img/portfolio/forge_life.jpg"
+                alt="Forge Life mobile application"
+                class="project-tile-media"
+              />
+              <div class="tile-badge-bar">04 · Forge Life</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">Forge Life</h3>
+                <p class="tile-subtitle">
+                  Cross-platform fitness and personal productivity mobile app for workout tracking, goals, and daily streaks.
+                </p>
+                <div class="tile-tags">
+                  <span>React Native</span><span>Expo</span><span>Mobile UI</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Row 3: ProcuraAI (Wide) + Aura Space (Narrow) -->
+          <div class="project-row">
+            <article class="project-tile project-tile--wide" data-project="procuraai" tabindex="0">
+              <img
+                src="assets/img/portfolio/ProcuraAI.png"
+                alt="ProcuraAI web experience"
+                class="project-tile-media"
+              />
+              <div class="tile-badge-bar">05 · ProcuraAI</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">ProcuraAI</h3>
+                <p class="tile-subtitle">
+                  Interactive SaaS web experience with bold visual hierarchy, smooth animations, parallax motion, and 95+ Lighthouse performance.
+                </p>
+                <div class="tile-tags">
+                  <span>React</span><span>Next.js</span><span>Animations</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-tile project-tile--narrow" data-project="auraspace" tabindex="0">
+              <img
+                src="assets/img/portfolio/aura_space.png"
+                alt="Aura Space interactive experience"
+                class="project-tile-media"
+              />
+              <div class="tile-badge-bar">06 · Aura Space</div>
+              <div class="tile-overlay">
+                <h3 class="tile-title">Aura Space</h3>
+                <p class="tile-subtitle">
+                  Luxury interior web experience featuring editorial typography, smooth UI transitions, and responsive layouts.
+                </p>
+                <div class="tile-tags">
+                  <span>React</span><span>Next.js</span><span>UI Polish</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           4. CAREER SECTION (With Career Audio Clip + Accordion)
+           ================================================================== -->
+      <section class="career-section" id="career">
+        <div class="career-grid">
+          <div class="career-rot-wrap">
+            <h2 class="career-rot-label">Career &amp; Work</h2>
+          </div>
+
+          <div>
+            <div class="career-top-bar">
+              <div>
+                <p class="eyebrow">PROFESSIONAL EXPERIENCE</p>
+                <h3 class="career-intro-title">What I do &amp; what I'm building right now.</h3>
+                <p class="career-intro-sub">
+                  Listen to my career rundown or expand each role below to explore the systems I've engineered.
+                </p>
+              </div>
+
+              <!-- Career Audio Clip -->
+              <div
+                class="recorder recorder--compact"
+                data-audio-player
+                data-audio-id="career"
+                data-audio-src="assets/audio/career-story.wav"
+              >
+                <span class="rec-disk" aria-hidden="true"></span>
+                <span class="rec-center">
+                  <span class="rec-title">What I do &amp; current role</span>
+                  <span class="rec-track" role="slider" aria-label="Seek career audio" tabindex="0">
+                    <span class="rec-fill"><span class="rec-thumb"></span></span>
+                  </span>
+                  <span class="rec-times">
+                    <span data-time-cur>0:00</span>
+                    <span data-time-dur>0:14</span>
+                  </span>
+                  <span class="rec-controls">
+                    <button class="rec-btn rec-btn--rewind" type="button" data-rewind aria-label="Rewind 5 seconds">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                      <span>-5s</span>
+                    </button>
+                    <button class="rec-btn" type="button" data-toggle aria-label="Start career audio">
+                      <svg data-icon-start viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      <svg data-icon-stop viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                      <span data-btn-label>Start</span>
+                    </button>
+                  </span>
+                </span>
+                <span class="rec-disk" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <div class="exp-list" id="exp-list">
+              <!-- EaseworkAI (Open by default) -->
+              <article class="exp-item is-open">
+                <button class="exp-trigger" type="button" aria-expanded="true">
+                  <div>
+                    <div class="exp-company">EaseworkAI</div>
+                    <div class="exp-role">Software Engineer · Remote</div>
+                  </div>
+                  <div class="exp-right">
+                    <span class="exp-dates">2024 – Present</span>
+                    <span class="exp-toggle-icon" aria-hidden="true">&times;</span>
+                  </div>
+                </button>
+                <div class="exp-panel">
+                  <div class="exp-panel-inner">
+                    <p class="exp-summary">
+                      Building end-to-end enterprise applications across Next.js, React, Python, FastAPI, and MongoDB while contributing to AI-enabled workflows.
+                    </p>
+                    <ul class="exp-bullets">
+                      <li>Develop end-to-end enterprise applications using Next.js, React, Python, and FastAPI across frontend, backend, and database layers.</li>
+                      <li>Contribute to AI-enabled product workflows using OpenAI and retrieval/vector-search technologies.</li>
+                      <li>Build asynchronous backend services and REST APIs, including SAP Business One Service Layer and Salesforce integrations through middleware.</li>
+                      <li>Migrated and processed 100k+ records from SAP into MongoDB with validation-focused workflows and optimized aggregation pipelines, indexing, and pagination.</li>
+                      <li>Ship and support production features through GitHub Actions CI/CD pipelines.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <!-- GrowHut -->
+              <article class="exp-item">
+                <button class="exp-trigger" type="button" aria-expanded="false">
+                  <div>
+                    <div class="exp-company">GrowHut</div>
+                    <div class="exp-role">Frontend Developer · Gurugram, India</div>
+                  </div>
+                  <div class="exp-right">
+                    <span class="exp-dates">Dec 2023 – Aug 2024</span>
+                    <span class="exp-toggle-icon" aria-hidden="true">+</span>
+                  </div>
+                </button>
+                <div class="exp-panel">
+                  <div class="exp-panel-inner">
+                    <p class="exp-summary">
+                      Engineered responsive client web applications using React and Next.js with structured REST API integrations.
+                    </p>
+                    <ul class="exp-bullets">
+                      <li>Developed responsive web applications using React and Next.js.</li>
+                      <li>Integrated REST APIs and managed application state using Redux.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Celebrare -->
+              <article class="exp-item">
+                <button class="exp-trigger" type="button" aria-expanded="false">
+                  <div>
+                    <div class="exp-company">Celebrare</div>
+                    <div class="exp-role">Web Developer · Ajmer, India</div>
+                  </div>
+                  <div class="exp-right">
+                    <span class="exp-dates">Oct 2022 – Mar 2023</span>
+                    <span class="exp-toggle-icon" aria-hidden="true">+</span>
+                  </div>
+                </button>
+                <div class="exp-panel">
+                  <div class="exp-panel-inner">
+                    <p class="exp-summary">
+                      Delivered internationalized web experiences and measurable SEO/performance growth.
+                    </p>
+                    <ul class="exp-bullets">
+                      <li>Implemented multilingual web experiences for international audiences, contributing to a reported 15% increase in user engagement.</li>
+                      <li>Improved website discoverability and performance through SEO and analytics-informed updates.</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Education & Certifications -->
+              <article class="exp-item">
+                <button class="exp-trigger" type="button" aria-expanded="false">
+                  <div>
+                    <div class="exp-company">Education &amp; Certifications</div>
+                    <div class="exp-role">B.A. in Computer Application · MCBU</div>
+                  </div>
+                  <div class="exp-right">
+                    <span class="exp-dates">2020 – 2023</span>
+                    <span class="exp-toggle-icon" aria-hidden="true">+</span>
+                  </div>
+                </button>
+                <div class="exp-panel">
+                  <div class="exp-panel-inner">
+                    <ul class="exp-bullets">
+                      <li><strong>Bachelor of Arts in Computer Application</strong>, Maharaja Chhatrasal Bundelkhand University (2020 – 2023).</li>
+                      <li><strong>Certification:</strong> Full Stack Generative and Agentic AI with Python.</li>
+                      <li><strong>Certification:</strong> Complete React Developer (w/ Redux, Hooks, GraphQL).</li>
+                    </ul>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         5. FUN FACTS & ORIGIN STORY (Sunset Bento + Origin Story Audio Clip!)
+         ==================================================================== -->
+    <section class="funfacts-section" id="fun-facts">
+      <svg class="section-top-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0,0 L1440,0 L1440,34 C1310,68 1170,14 1020,44 C860,76 720,16 560,46 C400,76 230,18 90,46 C42,56 16,58 0,54 Z"
+        />
+      </svg>
+
+      <div class="funfacts-header">
+        <p class="eyebrow">FUN FACTS &amp; ORIGIN STORY</p>
+        <h2 class="funfacts-h2">How I came to love computers &amp; become a developer.</h2>
+        <p class="funfacts-lead">
+          Behind every API, RAG pipeline, and UI animation is the kid who couldn't stop taking software apart to see how it worked. Press Start to hear the story.
+        </p>
+
+        <!-- Fun Fact Origin Story Audio Clip -->
+        <div
+          class="recorder recorder--compact"
+          data-audio-player
+          data-audio-id="funfact"
+          data-audio-src="assets/audio/fun-fact-origin.wav"
+        >
+          <span class="rec-disk" aria-hidden="true"></span>
+          <span class="rec-center">
+            <span class="rec-title">Why I love computers &amp; dev</span>
+            <span class="rec-track" role="slider" aria-label="Seek origin story audio" tabindex="0">
+              <span class="rec-fill"><span class="rec-thumb"></span></span>
+            </span>
+            <span class="rec-times">
+              <span data-time-cur>0:00</span>
+              <span data-time-dur>0:14</span>
+            </span>
+            <span class="rec-controls">
+              <button class="rec-btn rec-btn--rewind" type="button" data-rewind aria-label="Rewind 5 seconds">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                <span>-5s</span>
+              </button>
+              <button class="rec-btn" type="button" data-toggle aria-label="Start fun fact audio">
+                <svg data-icon-start viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <svg data-icon-stop viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                <span data-btn-label>Start</span>
+              </button>
+            </span>
+          </span>
+          <span class="rec-disk" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- 3x2 Bento Grid -->
+      <div class="bento-grid">
+        <!-- Card 1: Origin Timeline -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-eyebrow">THE SPARK</span>
+            <div class="bento-big-year">2020→</div>
+          </div>
+          <p style="font-size:14px;color:#4a4a4a;margin-top:8px;">
+            Started by tinkering with HTML/CSS and breaking local scripts, hooked on the magic of typing logic and watching ideas come alive on screen.
+          </p>
+          <div class="origin-stack">
+            <div class="origin-mini-chip">First page<br /><strong>HTML &amp; JS</strong></div>
+            <div class="origin-mini-chip">Today<br /><strong>Full Stack AI</strong></div>
+          </div>
+        </article>
+
+        <!-- Card 2: Gold Friday Builder Checklist -->
+        <article class="bento-card bento-card--todo">
+          <div class="todo-banner">
+            <span>FRIDAY</span>
+            <span>•••</span>
+          </div>
+          <div class="todo-body">
+            <h3 class="todo-title">Builder To-do</h3>
+            <ul class="todo-list" id="todo-list">
+              <li class="todo-item is-checked" tabindex="0"><span class="todo-box">✓</span><span>Ship 100k+ SAP → Mongo sync</span></li>
+              <li class="todo-item" tabindex="0"><span class="todo-box"></span><span>Tune Qdrant RAG recall</span></li>
+              <li class="todo-item" tabindex="0"><span class="todo-box"></span><span>Polish ServHub telemetry</span></li>
+              <li class="todo-item" tabindex="0"><span class="todo-box"></span><span>Record voice clips for site</span></li>
+              <li class="todo-item" tabindex="0"><span class="todo-box"></span><span>Late-night coffee &amp; refactor</span></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3: Dark Glass Coding Vibe -->
+        <article class="bento-card bento-card--vibe">
+          <div class="vibe-pill">
+            <span class="vibe-disc"></span>
+            <div>
+              <div style="font-weight:500;">A track while debugging…</div>
+              <div style="font-size:11px;opacity:0.7;">@yashsharman · flow state</div>
+            </div>
+          </div>
+          <div style="margin:auto 0;text-align:center;">
+            <p style="font-family:'DM Serif Display',serif;font-size:30px;line-height:1.15;">
+              Curiosity first,<br />frameworks second.
+            </p>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;opacity:0.75;">
+            <span>01:24</span>
+            <span>▶ LOOPING</span>
+            <span>03:40</span>
+          </div>
+        </article>
+
+        <!-- Card 4: Graph Paper Quote -->
+        <article class="bento-card bento-card--quote">
+          <span class="bento-eyebrow">ENGINEERING MOTTO</span>
+          <p class="quote-serif">
+            “First, solve the problem. Then, write the code.”
+          </p>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#555;">– John Johnson</span>
+        </article>
+
+        <!-- Card 5: Scale & Craft -->
+        <article class="bento-card">
+          <div>
+            <span class="bento-eyebrow">PRODUCTION IMPACT</span>
+            <div class="bento-big-year">100k+</div>
+          </div>
+          <p style="font-size:15px;line-height:1.5;color:#3d3d3d;">
+            Enterprise SAP records migrated cleanly into MongoDB with validation pipelines, custom indexing, and FastAPI async workers.
+          </p>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6d6d6d;">ZERO DATA LOSS · EASEWORKAI</span>
+        </article>
+
+        <!-- Card 6: Recently Coded -->
+        <article class="bento-card" style="background:linear-gradient(160deg,#1a2639 0%,#0f172a 100%);color:#fff9e9;">
+          <div>
+            <span class="bento-eyebrow" style="color:rgba(255,249,233,0.6);">RECENTLY CODED</span>
+            <h3 style="font-family:'DM Serif Display',serif;font-size:30px;margin-top:8px;">ServHub Launcher</h3>
+          </div>
+          <p style="font-size:14px;opacity:0.82;line-height:1.5;">
+            Built because juggling 5 local Node &amp; Python terminals shouldn't be painful. Includes process-tree cleanup &amp; .env editor.
+          </p>
+          <button
+            type="button"
+            class="btn-pill-dark"
+            data-project="servhub"
+            style="align-self:flex-start;padding:10px 18px;font-size:13px;background:#ffda3f;color:#0a0a0f;border-color:#ffda3f;"
+          >
+            Inspect Build →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CV / RESUME DOWNLOAD SECTION
+         ==================================================================== -->
+    <section class="cv-section" id="cv">
+      <svg class="cv-top-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0,44 C190,10 380,68 590,34 C810,2 1030,66 1250,32 C1340,18 1400,26 1440,38 L1440,70 L0,70 Z"
+        />
+      </svg>
+      <div class="cv-wrap">
+        <div>
+          <p class="eyebrow">RESUME / CURRICULUM VITAE</p>
+          <h2 class="cv-title">Take my CV along with you.</h2>
+          <p class="cv-copy">
+            Everything in one crisp PDF: production experience at EaseworkAI, GrowHut &amp; Celebrare, full-stack AI architecture, and shipped projects.
+          </p>
+          <div class="cv-actions">
+            <a
+              class="btn-pill-dark"
+              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer_Updated.pdf"
+              download="Yash_Sharma_Full_Stack_AI_Engineer.pdf"
             >
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="7 10 12 15 17 10"></polyline>
-              <line x1="12" y1="15" x2="12" y2="3"></line>
-            </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download CV (PDF)</span>
+            </a>
+            <a
+              class="btn-pill-outline"
+              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer_Updated.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>Open in New Tab ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="cv-sheet">
+          <div class="cv-sheet-head">
+            <div>
+              <div class="cv-sheet-name">Yash Sharma</div>
+              <div class="cv-sheet-role">FULL STACK AI ENGINEER · PYTHON · FASTAPI · REACT · NEXT.JS · LLMs</div>
+            </div>
+            <span class="hero-polaroid-badge" style="flex-shrink:0;">PDF READY</span>
+          </div>
+
+          <div class="cv-grid-skills">
+            <div class="cv-skill-box">
+              <h4>AI &amp; LLM Engineering</h4>
+              <p>LLM Integration, RAG, Embeddings, Vector Search, Semantic Search, Qdrant</p>
+            </div>
+            <div class="cv-skill-box">
+              <h4>Frontend</h4>
+              <p>React.js, Next.js, React Native, Expo, Redux, Tailwind CSS, shadcn/ui, GSAP</p>
+            </div>
+            <div class="cv-skill-box">
+              <h4>Backend &amp; APIs</h4>
+              <p>Python, FastAPI, Node.js, REST APIs, Pydantic, Authentication, Middleware, Redis</p>
+            </div>
+            <div class="cv-skill-box">
+              <h4>Databases &amp; DevOps</h4>
+              <p>MongoDB, Supabase, Aggregation Pipelines, Docker, GitHub Actions, CI/CD, Vercel</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. HIRE ME WHISPER SECTION & INTERACTIVE MEADOW FOOTER
+         ==================================================================== -->
+    <footer class="footer" id="hire-me">
+      <svg class="ft-wavy" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M0,45 C220,90 420,8 680,48 C940,88 1180,12 1440,52 L1440,90 L0,90 Z"
+        />
+      </svg>
+
+      <div class="ft-inner">
+        <p class="ft-sub">
+          From early architecture to production AI systems, I help ambitious teams ship fast, reliable products.
+        </p>
+
+        <button class="ft-head" type="button" data-open-contact>
+          Let's grow your next idea
+        </button>
+
+        <!-- Whisper "Hire me!!" Audio Clip -->
+        <div class="whisper-box">
+          <span class="whisper-tag">WHISPER CLIP · “HIRE ME!!”</span>
+          <div
+            class="recorder recorder--compact recorder--whisper"
+            data-audio-player
+            data-audio-id="hire"
+            data-audio-src="assets/audio/hire-me-whisper.wav"
+          >
+            <span class="rec-disk" aria-hidden="true"></span>
+            <span class="rec-center">
+              <span class="rec-title">Psst… “Hire me!!” (whisper)</span>
+              <span class="rec-track" role="slider" aria-label="Seek whisper audio" tabindex="0">
+                <span class="rec-fill"><span class="rec-thumb"></span></span>
+              </span>
+              <span class="rec-times">
+                <span data-time-cur>0:00</span>
+                <span data-time-dur>0:05</span>
+              </span>
+              <span class="rec-controls">
+                <button class="rec-btn rec-btn--rewind" type="button" data-rewind aria-label="Rewind 5 seconds">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/></svg>
+                  <span>-5s</span>
+                </button>
+                <button class="rec-btn" type="button" data-toggle aria-label="Start whisper audio">
+                  <svg data-icon-start viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  <svg data-icon-stop viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                  <span data-btn-label>Start</span>
+                </button>
+              </span>
+            </span>
+            <span class="rec-disk" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="ft-cta-row">
+          <button class="btn-pill-dark" type="button" data-open-contact>
+            <span>Hire me · Send a message</span>
+          </button>
+          <a class="btn-pill-outline" href="mailto:yashsharman06@gmail.com">
+            <span>yashsharman06@gmail.com</span>
           </a>
         </div>
       </div>
-    </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-      <div class="section-header">
-        <div class="section-number">05</div>
-        <h2 class="section-title">Contact</h2>
-      </div>
+      <!-- Illustrated Rolling Meadow + Interactive Wildflowers -->
+      <div class="ft-meadow">
+        <div class="ft-garden" aria-label="Interactive wildflower garden, click a flower to bloom">
+          <button class="flower-stem" type="button" aria-label="Daisy flower">
+            <svg width="46" height="110" viewBox="0 0 46 110">
+              <path d="M23 110 Q21 70 24 30" stroke="#8c624d" stroke-width="2.6" fill="none" />
+              <path d="M23 95 Q12 80 8 86 Q14 96 23 95Z" fill="#2d4728" />
+              <path d="M23 92 Q34 78 38 85 Q32 95 23 92Z" fill="#3b5b34" />
+              <g transform="translate(24,26)">
+                <ellipse cx="0" cy="-12" rx="4" ry="9" fill="#fffdf7" />
+                <ellipse cx="0" cy="12" rx="4" ry="9" fill="#fffdf7" />
+                <ellipse cx="-12" cy="0" rx="9" ry="4" fill="#fffdf7" />
+                <ellipse cx="12" cy="0" rx="9" ry="4" fill="#fffdf7" />
+                <ellipse cx="-8" cy="-8" rx="7" ry="3.5" transform="rotate(45 -8 -8)" fill="#fffdf7" />
+                <ellipse cx="8" cy="8" rx="7" ry="3.5" transform="rotate(45 8 8)" fill="#fffdf7" />
+                <ellipse cx="8" cy="-8" rx="7" ry="3.5" transform="rotate(-45 8 -8)" fill="#fffdf7" />
+                <ellipse cx="-8" cy="8" rx="7" ry="3.5" transform="rotate(-45 -8 8)" fill="#fffdf7" />
+                <circle r="6" fill="#ffda3f" />
+              </g>
+            </svg>
+          </button>
 
-      <div class="contact-container">
-        <div class="contact-info">
-          <div class="contact-item">
-            <div class="contact-label">Email</div>
-            <div class="contact-value">
-              <a href="mailto:yashsharman06@gmail.com"
-                >yashsharman06@gmail.com</a
-              >
-            </div>
-          </div>
+          <button class="flower-stem" type="button" aria-label="Lavender sprig">
+            <svg width="36" height="96" viewBox="0 0 36 96">
+              <path d="M18 96 Q19 60 18 20" stroke="#4f6d43" stroke-width="2.5" fill="none" />
+              <circle cx="18" cy="18" r="5" fill="#7c63b8" />
+              <circle cx="14" cy="26" r="4.5" fill="#8b73c7" />
+              <circle cx="22" cy="28" r="4.5" fill="#7c63b8" />
+              <circle cx="18" cy="36" r="5" fill="#6b52a8" />
+            </svg>
+          </button>
 
-          <div class="contact-item">
-            <div class="contact-label">Phone</div>
-            <div class="contact-value">
-              <a href="tel:+919171178018">+91 9171178018</a>
-            </div>
-          </div>
+          <button class="flower-stem" type="button" aria-label="Tall daisy">
+            <svg width="54" height="132" viewBox="0 0 54 132">
+              <path d="M27 132 Q25 82 28 32" stroke="#8c624d" stroke-width="3" fill="none" />
+              <path d="M27 115 Q13 96 6 105 Q16 118 27 115Z" fill="#2d4728" />
+              <path d="M27 112 Q41 94 48 103 Q38 117 27 112Z" fill="#3b5b34" />
+              <g transform="translate(28,28)">
+                <ellipse cx="0" cy="-14" rx="4.5" ry="10" fill="#fffdf7" />
+                <ellipse cx="0" cy="14" rx="4.5" ry="10" fill="#fffdf7" />
+                <ellipse cx="-14" cy="0" rx="10" ry="4.5" fill="#fffdf7" />
+                <ellipse cx="14" cy="0" rx="10" ry="4.5" fill="#fffdf7" />
+                <circle r="7" fill="#ffda3f" />
+              </g>
+            </svg>
+          </button>
 
-          <div class="contact-item">
-            <div class="contact-label">Location</div>
-            <div class="contact-value">India</div>
-          </div>
+          <button class="flower-stem" type="button" aria-label="Coral wildflower">
+            <svg width="42" height="104" viewBox="0 0 42 104">
+              <path d="M21 104 Q22 68 20 28" stroke="#4f6d43" stroke-width="2.4" fill="none" />
+              <g transform="translate(20,25)">
+                <circle cx="0" cy="-8" r="6" fill="#fc9073" />
+                <circle cx="8" cy="0" r="6" fill="#fc9073" />
+                <circle cx="0" cy="8" r="6" fill="#fc9073" />
+                <circle cx="-8" cy="0" r="6" fill="#fc9073" />
+                <circle r="5" fill="#ffda3f" />
+              </g>
+            </svg>
+          </button>
 
-          <div class="social-links">
-            <a
-              href="https://github.com/yashsharman"
-              target="_blank"
-              class="social-link"
-              title="GitHub"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/yash-sharma-3b7088221"
-              target="_blank"
-              class="social-link"
-              title="LinkedIn"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                />
-              </svg>
-            </a>
-            <a
-              href="https://www.instagram.com/http.yashsharma/"
-              target="_blank"
-              class="social-link"
-              title="Instagram"
-            >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path
-                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
-                />
-              </svg>
-            </a>
-          </div>
+          <button class="flower-stem" type="button" aria-label="Daisy cluster">
+            <svg width="46" height="114" viewBox="0 0 46 114">
+              <path d="M23 114 Q25 74 22 30" stroke="#8c624d" stroke-width="2.6" fill="none" />
+              <g transform="translate(22,26)">
+                <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#fffdf7" />
+                <ellipse cx="0" cy="11" rx="4" ry="8" fill="#fffdf7" />
+                <ellipse cx="-11" cy="0" rx="8" ry="4" fill="#fffdf7" />
+                <ellipse cx="11" cy="0" rx="8" ry="4" fill="#fffdf7" />
+                <circle r="5.5" fill="#ffda3f" />
+              </g>
+            </svg>
+          </button>
         </div>
 
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: &quot;Unbounded&quot;, sans-serif;
-            font-size: 3rem;
-            font-weight: 900;
-            color: var(--primary);
-            opacity: 0.1;
-          "
-        >
-          LET'S BUILD<br />SOMETHING<br />AMAZING
+        <svg class="ft-hills" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,78 C320,30 620,66 960,42 C1190,26 1340,10 1440,24 L1440,150 L0,150 Z" fill="#2c2a28" />
+          <path d="M0,104 C280,68 560,118 890,82 C1120,56 1290,72 1440,56 L1440,150 L0,150 Z" fill="#181716" />
+          <path d="M0,112 C280,76 560,124 890,88 C1120,62 1290,78 1440,62" stroke="#f5f1ee" stroke-width="3" fill="none" opacity="0.85" />
+        </svg>
+      </div>
+
+      <div class="ft-bottom">
+        <span>Built by Yash Sharma · Remote © 2026</span>
+        <div class="ft-socials">
+          <a href="https://github.com/yashsharman" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/yash-sharma-3b7088221" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/http.yashsharma/" target="_blank" rel="noopener">Instagram</a>
         </div>
       </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p class="footer-text">
-        © 2026 Yash Sharma. Designed & Built with passion.
-      </p>
     </footer>
 
-    <script>
-      // Calculate Age Dynamically
-      function calculateAge() {
-        const birthday = new Date("2002-03-06");
-        const today = new Date();
-        let age = today.getFullYear() - birthday.getFullYear();
-        const monthDiff = today.getMonth() - birthday.getMonth();
+    <!-- ====================================================================
+         PROJECT CASE STUDY MODAL
+         ==================================================================== -->
+    <div class="project-modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="pm-card">
+        <div class="pm-head">
+          <div>
+            <p class="eyebrow" id="pm-eyebrow">CASE STUDY</p>
+            <h3 class="pm-title" id="pm-title">Project</h3>
+          </div>
+          <button class="cd-close" id="pm-close" type="button" aria-label="Close project details">&times;</button>
+        </div>
+        <p class="cv-copy" id="pm-desc"></p>
+        <ul class="pm-bullets" id="pm-bullets"></ul>
+        <div class="tile-tags" id="pm-tags"></div>
+        <div class="cv-actions" id="pm-links"></div>
+      </div>
+    </div>
 
-        // Adjust age if birthday hasn't occurred this year
-        if (
-          monthDiff < 0 ||
-          (monthDiff === 0 && today.getDate() < birthday.getDate())
-        ) {
-          age--;
-        }
+    <!-- ====================================================================
+         SLIDE-OVER CONTACT DRAWER
+         ==================================================================== -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="contact-drawer" id="contact-drawer" aria-hidden="true" aria-label="Hire me contact form">
+      <div>
+        <button class="cd-close" id="drawer-close" type="button" aria-label="Close contact drawer">&times;</button>
+        <div class="hero-eyebrow" style="color:var(--text-eyebrow);margin-top:16px;margin-bottom:4px;">
+          <span class="hero-dot"></span>
+          <span>AVAILABLE FOR FULL-TIME &amp; REMOTE ROLES</span>
+        </div>
+        <h2 class="cd-title">Grow together?</h2>
+        <p class="cd-intro">
+          Tell me what you're building: an AI workflow, a full-stack product, or a Next.js + FastAPI platform. I'll write back within 24 hours.
+        </p>
 
-        // Update the age display
-        const ageDisplay = document.getElementById("age-display");
-        if (ageDisplay) {
-          ageDisplay.textContent = age + " Years";
-        }
-      }
+        <form class="cd-form" id="contact-form" novalidate>
+          <div class="cd-field">
+            <label for="c-name">YOUR NAME</label>
+            <input id="c-name" name="name" type="text" placeholder="Alex Rivera" required />
+          </div>
+          <div class="cd-field">
+            <label for="c-email">EMAIL</label>
+            <input id="c-email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="cd-field">
+            <label for="c-msg">WHAT ARE WE MAKING?</label>
+            <textarea id="c-msg" name="message" rows="3" placeholder="A few lines about your role, project, or timeline" required></textarea>
+          </div>
+          <p class="cd-error" id="cd-error" role="alert"></p>
+          <div>
+            <button class="btn-pill-dark" type="submit">
+              <span>Send it over</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v.4l-9 5.6-9-5.6V5zm0 2.75V19a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7.75l-8.47 5.28a1 1 0 0 1-1.06 0L3 7.75z" />
+              </svg>
+            </button>
+          </div>
+        </form>
 
-      // Calculate age on page load
-      calculateAge();
+        <div class="cd-success" id="cd-success">
+          <svg width="56" height="56" viewBox="0 0 48 48" style="margin:0 auto 14px;">
+            <circle cx="24" cy="14" r="6" fill="#fffdf7" stroke="#ddd" />
+            <circle cx="34" cy="24" r="6" fill="#fffdf7" stroke="#ddd" />
+            <circle cx="24" cy="34" r="6" fill="#fffdf7" stroke="#ddd" />
+            <circle cx="14" cy="24" r="6" fill="#fffdf7" stroke="#ddd" />
+            <circle cx="24" cy="24" r="6" fill="#ffda3f" />
+          </svg>
+          <h3 style="font-family:'DM Serif Display',serif;font-size:30px;color:var(--text-heading);">Message ready!</h3>
+          <p style="margin-top:8px;opacity:0.8;">
+            Your email client has been opened to reach Yash directly, or email <a href="mailto:yashsharman06@gmail.com" style="text-decoration:underline;">yashsharman06@gmail.com</a>.
+          </p>
+        </div>
+      </div>
 
-      // Custom Cursor
-      const cursor = document.querySelector(".cursor");
-      const cursorFollower = document.querySelector(".cursor-follower");
+      <div class="cd-alt">
+        <a href="mailto:yashsharman06@gmail.com">yashsharman06@gmail.com</a>
+        <span>+91 9171178018</span>
+        <a href="https://github.com/yashsharman" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://linkedin.com/in/yash-sharma-3b7088221" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </aside>
 
-      document.addEventListener("mousemove", (e) => {
-        cursor.style.left = e.clientX + "px";
-        cursor.style.top = e.clientY + "px";
-
-        setTimeout(() => {
-          cursorFollower.style.left = e.clientX + "px";
-          cursorFollower.style.top = e.clientY + "px";
-        }, 50);
-      });
-
-      // Scroll Indicator
-      window.addEventListener("scroll", () => {
-        const scrollIndicator = document.querySelector(".scroll-indicator");
-        const windowHeight =
-          document.documentElement.scrollHeight -
-          document.documentElement.clientHeight;
-        const scrolled = (window.scrollY / windowHeight) * 100;
-        scrollIndicator.style.width = scrolled + "%";
-      });
-
-      // Smooth scroll for navigation links
-      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-        anchor.addEventListener("click", function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute("href"));
-          if (target) {
-            target.scrollIntoView({
-              behavior: "smooth",
-              block: "start",
-            });
-          }
-        });
-      });
-
-      // Intersection Observer for animations
-      const observerOptions = {
-        threshold: 0.1,
-        rootMargin: "0px 0px -100px 0px",
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "translateY(0)";
-          }
-        });
-      }, observerOptions);
-
-      // Observe all sections
-      document.querySelectorAll("section").forEach((section) => {
-        section.style.opacity = "0";
-        section.style.transform = "translateY(50px)";
-        section.style.transition = "all 0.8s ease-out";
-        observer.observe(section);
-      });
-
-      // Hero section should be visible immediately
-      document.querySelector(".hero").style.opacity = "1";
-      document.querySelector(".hero").style.transform = "translateY(0)";
-    </script>
+    <script src="assets/js/site.js"></script>
   </body>
 </html>
