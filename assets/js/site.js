@@ -113,9 +113,6 @@
   const updateNavMusicState = () => {
     if (!navMusicBtn) return;
     navMusicBtn.classList.toggle("is-playing", !bgAudio.paused);
-    if (bgAudio) {
-      bgAudio.volume = activePlayer ? 0.1 : 0.4;
-    }
   };
 
   const stopPlayer = (player) => {
@@ -139,6 +136,7 @@
     const src = el.getAttribute("data-audio-src");
     const audio = new Audio(src);
     audio.preload = "metadata";
+    audio.muted = true;
 
     const toggleBtn = el.querySelector("[data-toggle]");
     const rewindBtn = el.querySelector("[data-rewind]");
