@@ -92,8 +92,8 @@
           class="nav-icon-btn nav-music-btn"
           id="nav-music-btn"
           type="button"
-          aria-label="Play or stop hero intro audio"
-          title="Play / Stop Hero Intro"
+          aria-label="Play or pause lofi background music"
+          title="Play / Pause Lofi Music"
         >
           <span class="eq-bars" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
@@ -166,7 +166,7 @@
           </div>
 
           <h1 class="hero-h1">
-            <span>Engineer who</span>
+            <span class="hero-line-1" id="hero-line-1">Engineer who</span>
             <span class="hero-line-2">
               <!-- Hero Intro Audio Recorder (Start/Stop + Rewind) -->
               <span
@@ -334,30 +334,12 @@
         <div class="project-tiles">
           <!-- Row 1: ServHub (Wide) + Aftermiles Admin (Narrow) -->
           <div class="project-row">
-            <article class="project-tile project-tile--wide" data-project="servhub" tabindex="0">
-              <div class="project-mockup mockup--servhub">
-                <div class="mock-window">
-                  <div class="mock-topbar">
-                    <div class="mock-dots"><span></span><span></span><span></span></div>
-                    <span>ServHub: Desktop Server Launcher</span>
-                    <span class="mock-pill">LIVE TELEMETRY</span>
-                  </div>
-                  <div class="mock-rows">
-                    <div class="mock-row">
-                      <span>api-gateway (FastAPI :8000)</span>
-                      <span class="mock-pill">CPU 2.1% · RAM 142MB</span>
-                    </div>
-                    <div class="mock-row">
-                      <span>web-client (Next.js :3000)</span>
-                      <span class="mock-pill">RUNNING · PORT FREE</span>
-                    </div>
-                    <div class="mock-row">
-                      <span>worker-rag (Python venv)</span>
-                      <span class="mock-pill mock-pill--amber">.ENV READY · LOGS OK</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <article class="project-tile project-tile--wide" data-project="servhub" role="button" tabindex="0">
+              <img
+                src="assets/img/portfolio/servhub.png"
+                alt="ServHub desktop server launcher"
+                class="project-tile-media project-tile-media--top"
+              />
               <div class="tile-badge-bar">01 · ServHub: Server Launcher</div>
               <div class="tile-overlay">
                 <h3 class="tile-title">ServHub</h3>
@@ -370,28 +352,16 @@
               </div>
             </article>
 
-            <article class="project-tile project-tile--narrow" data-project="aftermiles" tabindex="0">
-              <div class="project-mockup mockup--aftermiles">
-                <div class="mock-window mock-window--light">
-                  <div class="mock-topbar">
-                    <div class="mock-dots"><span></span><span></span><span></span></div>
-                    <span>Aftermiles Admin</span>
-                    <span class="mock-pill">PRODUCTION</span>
-                  </div>
-                  <div class="mock-rows">
-                    <div class="mock-row">
-                      <span>QR Check-In Scanner</span>
-                      <span class="mock-pill">SYNCED</span>
-                    </div>
-                    <div class="mock-row">
-                      <span>Offline Queue</span>
-                      <span class="mock-pill mock-pill--amber">0 PENDING</span>
-                    </div>
-                    <div class="mock-row">
-                      <span>Role-Based Pass Control</span>
-                      <span class="mock-pill">ACTIVE</span>
-                    </div>
-                  </div>
+            <article class="project-tile project-tile--narrow" data-project="aftermiles" role="button" tabindex="0">
+              <div class="aftermiles-showcase">
+                <div class="am-phone am-phone--left">
+                  <img src="assets/img/portfolio/adminaftermiles_qr_checkin.png" alt="Aftermiles QR check-in scanner" />
+                </div>
+                <div class="am-phone am-phone--center">
+                  <img src="assets/img/portfolio/adminaftermiles_homepage.png" alt="Aftermiles live metrics dashboard" />
+                </div>
+                <div class="am-phone am-phone--right">
+                  <img src="assets/img/portfolio/adminaftermiles_registraction%27.png" alt="Aftermiles attendee enrollment" />
                 </div>
               </div>
               <div class="tile-badge-bar">02 · Aftermiles Admin</div>
@@ -409,7 +379,7 @@
 
           <!-- Row 2: PDF AI (Narrow) + Forge Life (Wide) -->
           <div class="project-row">
-            <article class="project-tile project-tile--narrow" data-project="pdfai" tabindex="0">
+            <article class="project-tile project-tile--narrow" data-project="pdfai" role="button" tabindex="0">
               <div class="project-mockup mockup--pdfai">
                 <div class="mock-window mock-window--light">
                   <div class="mock-topbar">
@@ -445,34 +415,13 @@
               </div>
             </article>
 
-            <article class="project-tile project-tile--wide" data-project="forgelife" tabindex="0">
-              <img
-                src="assets/img/portfolio/forge_life.jpg"
-                alt="Forge Life mobile application"
-                class="project-tile-media"
-              />
-              <div class="tile-badge-bar">04 · Forge Life</div>
-              <div class="tile-overlay">
-                <h3 class="tile-title">Forge Life</h3>
-                <p class="tile-subtitle">
-                  Cross-platform fitness and personal productivity mobile app for workout tracking, goals, and daily streaks.
-                </p>
-                <div class="tile-tags">
-                  <span>React Native</span><span>Expo</span><span>Mobile UI</span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Row 3: ProcuraAI (Wide) + Aura Space (Narrow) -->
-          <div class="project-row">
-            <article class="project-tile project-tile--wide" data-project="procuraai" tabindex="0">
+            <article class="project-tile project-tile--wide" data-project="procuraai" role="button" tabindex="0">
               <img
                 src="assets/img/portfolio/ProcuraAI.png"
                 alt="ProcuraAI web experience"
                 class="project-tile-media"
               />
-              <div class="tile-badge-bar">05 · ProcuraAI</div>
+              <div class="tile-badge-bar">04 · ProcuraAI</div>
               <div class="tile-overlay">
                 <h3 class="tile-title">ProcuraAI</h3>
                 <p class="tile-subtitle">
@@ -480,24 +429,6 @@
                 </p>
                 <div class="tile-tags">
                   <span>React</span><span>Next.js</span><span>Animations</span>
-                </div>
-              </div>
-            </article>
-
-            <article class="project-tile project-tile--narrow" data-project="auraspace" tabindex="0">
-              <img
-                src="assets/img/portfolio/aura_space.png"
-                alt="Aura Space interactive experience"
-                class="project-tile-media"
-              />
-              <div class="tile-badge-bar">06 · Aura Space</div>
-              <div class="tile-overlay">
-                <h3 class="tile-title">Aura Space</h3>
-                <p class="tile-subtitle">
-                  Luxury interior web experience featuring editorial typography, smooth UI transitions, and responsive layouts.
-                </p>
-                <div class="tile-tags">
-                  <span>React</span><span>Next.js</span><span>UI Polish</span>
                 </div>
               </div>
             </article>
@@ -833,7 +764,7 @@
           <div class="cv-actions">
             <a
               class="btn-pill-dark"
-              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer_Updated.pdf"
+              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer.pdf"
               download="Yash_Sharma_Full_Stack_AI_Engineer.pdf"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -845,7 +776,7 @@
             </a>
             <a
               class="btn-pill-outline"
-              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer_Updated.pdf"
+              href="assets/docs/Yash_Sharma_Full_Stack_AI_Engineer.pdf"
               target="_blank"
               rel="noopener"
             >
@@ -874,11 +805,11 @@
             </div>
             <div class="cv-skill-box">
               <h4>Backend &amp; APIs</h4>
-              <p>Python, FastAPI, Node.js, REST APIs, Pydantic, Authentication, Middleware, Redis</p>
+              <p>Python, FastAPI, Node.js, REST APIs, Microservices, Pydantic, Authentication, Middleware, Redis</p>
             </div>
             <div class="cv-skill-box">
               <h4>Databases &amp; DevOps</h4>
-              <p>MongoDB, Supabase, Aggregation Pipelines, Docker, GitHub Actions, CI/CD, Vercel</p>
+              <p>MongoDB, PostgreSQL (Supabase), SQL, Aggregation Pipelines, Docker, GitHub Actions, CI/CD, Vercel</p>
             </div>
           </div>
         </div>
@@ -950,84 +881,23 @@
         </div>
       </div>
 
-      <!-- Illustrated Rolling Meadow + Interactive Wildflowers -->
-      <div class="ft-meadow">
-        <div class="ft-garden" aria-label="Interactive wildflower garden, click a flower to bloom">
-          <button class="flower-stem" type="button" aria-label="Daisy flower">
-            <svg width="46" height="110" viewBox="0 0 46 110">
-              <path d="M23 110 Q21 70 24 30" stroke="#8c624d" stroke-width="2.6" fill="none" />
-              <path d="M23 95 Q12 80 8 86 Q14 96 23 95Z" fill="#2d4728" />
-              <path d="M23 92 Q34 78 38 85 Q32 95 23 92Z" fill="#3b5b34" />
-              <g transform="translate(24,26)">
-                <ellipse cx="0" cy="-12" rx="4" ry="9" fill="#fffdf7" />
-                <ellipse cx="0" cy="12" rx="4" ry="9" fill="#fffdf7" />
-                <ellipse cx="-12" cy="0" rx="9" ry="4" fill="#fffdf7" />
-                <ellipse cx="12" cy="0" rx="9" ry="4" fill="#fffdf7" />
-                <ellipse cx="-8" cy="-8" rx="7" ry="3.5" transform="rotate(45 -8 -8)" fill="#fffdf7" />
-                <ellipse cx="8" cy="8" rx="7" ry="3.5" transform="rotate(45 8 8)" fill="#fffdf7" />
-                <ellipse cx="8" cy="-8" rx="7" ry="3.5" transform="rotate(-45 8 -8)" fill="#fffdf7" />
-                <ellipse cx="-8" cy="8" rx="7" ry="3.5" transform="rotate(-45 -8 8)" fill="#fffdf7" />
-                <circle r="6" fill="#ffda3f" />
-              </g>
-            </svg>
-          </button>
+      <!-- Illustrated Rolling Meadow + Dense Procedural Wildflower Garden -->
+      <div class="ft-meadow" id="ft-meadow">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <filter id="ft-paint" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.028 0.04" numOctaves="2" seed="6" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+        </svg>
+        <div class="ft-garden" id="ft-garden" aria-label="Interactive wildflower garden, click to water and grow"></div>
+        <div class="ft-fx" id="ft-fx" aria-hidden="true"></div>
 
-          <button class="flower-stem" type="button" aria-label="Lavender sprig">
-            <svg width="36" height="96" viewBox="0 0 36 96">
-              <path d="M18 96 Q19 60 18 20" stroke="#4f6d43" stroke-width="2.5" fill="none" />
-              <circle cx="18" cy="18" r="5" fill="#7c63b8" />
-              <circle cx="14" cy="26" r="4.5" fill="#8b73c7" />
-              <circle cx="22" cy="28" r="4.5" fill="#7c63b8" />
-              <circle cx="18" cy="36" r="5" fill="#6b52a8" />
-            </svg>
-          </button>
-
-          <button class="flower-stem" type="button" aria-label="Tall daisy">
-            <svg width="54" height="132" viewBox="0 0 54 132">
-              <path d="M27 132 Q25 82 28 32" stroke="#8c624d" stroke-width="3" fill="none" />
-              <path d="M27 115 Q13 96 6 105 Q16 118 27 115Z" fill="#2d4728" />
-              <path d="M27 112 Q41 94 48 103 Q38 117 27 112Z" fill="#3b5b34" />
-              <g transform="translate(28,28)">
-                <ellipse cx="0" cy="-14" rx="4.5" ry="10" fill="#fffdf7" />
-                <ellipse cx="0" cy="14" rx="4.5" ry="10" fill="#fffdf7" />
-                <ellipse cx="-14" cy="0" rx="10" ry="4.5" fill="#fffdf7" />
-                <ellipse cx="14" cy="0" rx="10" ry="4.5" fill="#fffdf7" />
-                <circle r="7" fill="#ffda3f" />
-              </g>
-            </svg>
-          </button>
-
-          <button class="flower-stem" type="button" aria-label="Coral wildflower">
-            <svg width="42" height="104" viewBox="0 0 42 104">
-              <path d="M21 104 Q22 68 20 28" stroke="#4f6d43" stroke-width="2.4" fill="none" />
-              <g transform="translate(20,25)">
-                <circle cx="0" cy="-8" r="6" fill="#fc9073" />
-                <circle cx="8" cy="0" r="6" fill="#fc9073" />
-                <circle cx="0" cy="8" r="6" fill="#fc9073" />
-                <circle cx="-8" cy="0" r="6" fill="#fc9073" />
-                <circle r="5" fill="#ffda3f" />
-              </g>
-            </svg>
-          </button>
-
-          <button class="flower-stem" type="button" aria-label="Daisy cluster">
-            <svg width="46" height="114" viewBox="0 0 46 114">
-              <path d="M23 114 Q25 74 22 30" stroke="#8c624d" stroke-width="2.6" fill="none" />
-              <g transform="translate(22,26)">
-                <ellipse cx="0" cy="-11" rx="4" ry="8" fill="#fffdf7" />
-                <ellipse cx="0" cy="11" rx="4" ry="8" fill="#fffdf7" />
-                <ellipse cx="-11" cy="0" rx="8" ry="4" fill="#fffdf7" />
-                <ellipse cx="11" cy="0" rx="8" ry="4" fill="#fffdf7" />
-                <circle r="5.5" fill="#ffda3f" />
-              </g>
-            </svg>
-          </button>
-        </div>
-
-        <svg class="ft-hills" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,78 C320,30 620,66 960,42 C1190,26 1340,10 1440,24 L1440,150 L0,150 Z" fill="#2c2a28" />
-          <path d="M0,104 C280,68 560,118 890,82 C1120,56 1290,72 1440,56 L1440,150 L0,150 Z" fill="#181716" />
-          <path d="M0,112 C280,76 560,124 890,88 C1120,62 1290,78 1440,62" stroke="#f5f1ee" stroke-width="3" fill="none" opacity="0.85" />
+        <svg class="ft-hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,78 C320,30 620,66 960,42 C1190,26 1340,10 1440,24 L1440,170 L0,170 Z" fill="#2c2a28" />
+          <path d="M0,112 C280,76 560,126 890,90 C1120,64 1290,80 1440,64 L1440,170 L0,170 Z" fill="#181716" />
+          <path d="M0,118 C280,82 560,132 890,96 C1120,70 1290,86 1440,70" stroke="#f5f1ee" stroke-width="3" fill="none" opacity="0.85" />
         </svg>
       </div>
 
@@ -1054,6 +924,7 @@
           <button class="cd-close" id="pm-close" type="button" aria-label="Close project details">&times;</button>
         </div>
         <p class="cv-copy" id="pm-desc"></p>
+        <div class="pm-gallery" id="pm-gallery"></div>
         <ul class="pm-bullets" id="pm-bullets"></ul>
         <div class="tile-tags" id="pm-tags"></div>
         <div class="cv-actions" id="pm-links"></div>
